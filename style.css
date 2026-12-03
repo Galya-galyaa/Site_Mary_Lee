@@ -865,7 +865,7 @@ body .about-page {
         justify-content: space-between;
         align-items: flex-start;
         gap: 30px;
-        padding: 60px 0 150px 0;
+        padding: 60px 30px 150px 30px;
     }
 
     .footer__col {
