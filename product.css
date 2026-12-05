@@ -306,13 +306,13 @@
 
 .current-price {
     font-weight: 400;
-    font-size: clamp(18px, 3vw, 24px);
+    font-size: clamp(16px, 3vw, 23px);
     color: #000;
 }
 
 .old-price {
     font-weight: 300;
-    font-size: clamp(16px, 2vw, 20px);
+    font-size: clamp(14px, 2vw, 19px);
     color: #888;
     text-decoration: line-through;
     position: relative;
