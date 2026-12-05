@@ -388,6 +388,7 @@ body {
 .view-all-btn:hover {
     background-color: #372929;
     color: #FFFFFF;
+    transform: scale(1.05);
 }
 
 .new-label {
