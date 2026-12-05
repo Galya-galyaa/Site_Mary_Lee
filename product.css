@@ -118,20 +118,6 @@
     gap: 6px;
 }
 
-.current-price {
-    font-weight: 400;
-    font-size: 22px;
-    color: #000;
-}
-
-.old-price {
-    font-weight: 300;
-    font-size: 18px;
-    color: #888;
-    text-decoration: line-through;
-    line-height: 1;
-    margin-left: 6px;
-}
 
 .add-to-cart-btn-page {
     background-color: #FF01AA;
@@ -157,7 +143,7 @@
     cursor: pointer;
     font-family: 'Inter', sans-serif;
     font-weight: 400;
-    font-size: clamp(14px, 2vw, 18px); 
+    font-size: clamp(16px, 2vw, 18px); 
     white-space: nowrap; 
 }
 
@@ -222,7 +208,7 @@
 .tab-content {
     display: none;
     font-weight: 300;
-    font-size: 16px;
+    font-size: 19px;
 }
 
 .tab-content.active {
@@ -300,4 +286,106 @@
 .cart-notification.show {
     opacity: 1;
     transform: translateY(0);
+}
+
+.price-action {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.price-block-page {
+    display: flex;
+    align-items: flex-start;
+    gap: 5px;
+    flex-wrap: wrap;
+}
+
+.current-price {
+    font-weight: 400;
+    font-size: clamp(18px, 3vw, 24px);
+    color: #000;
+}
+
+.old-price {
+    font-weight: 300;
+    font-size: clamp(16px, 2vw, 20px);
+    color: #888;
+    text-decoration: line-through;
+    position: relative;
+    top: -0.5em; 
+}
+
+.add-to-cart-btn-page {
+    background-color: #FF01AA;
+    color: #fff;
+    border: none;
+    border-radius: 30px;
+    padding: 15px 40px;
+    font-weight: 300;
+    font-size: clamp(14px, 2vw, 18px);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.3s;
+    flex-shrink: 0;
+}
+
+.add-to-cart-btn-page:hover {
+    background-color: #d1008b;
+    transform: scale(1.05);
+}
+
+.favorite-btn-page {
+    background: none;
+    border: none;
+    font-size: 40px;
+    color: #CB912F;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    line-height: 1;
+}
+
+.main-image-wrapper {
+    position: relative;
+    background-color: #fff;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: clamp(300px, 50vw, 495px);
+    margin-bottom: 15px;
+}
+
+.main-image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 20px;
+}
+
+.product-page {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+    margin-bottom: 60px;
+}
+
+.product-gallery {
+    flex: 1 1 400px;
+}
+
+.product-info {
+    flex: 1 1 300px;
+}
+
+.main-image {
+    width: 75%;
+    height: 75%;
+    object-fit: contain;
 }
