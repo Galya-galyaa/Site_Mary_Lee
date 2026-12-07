@@ -7,11 +7,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
     document.getElementById('productName').textContent = productData.name;
     document.getElementById('productBrand').textContent = productData.brand;
-    document.getElementById('productPrice').textContent = productData.price.toLocaleString('ru-RU') + ' ₽';
+    document.getElementById('productPrice').textContent = Number(productData.price).toLocaleString('ru-RU') + ' ₽';
 
     const oldPriceEl = document.getElementById('productOldPrice');
     if (productData.oldPrice) {
-        oldPriceEl.textContent = productData.oldPrice.toLocaleString('ru-RU') + ' ₽';
+        oldPriceEl.textContent = Number(productData.oldPrice).toLocaleString('ru-RU') + ' ₽';
         oldPriceEl.style.display = 'inline';
     } else {
         oldPriceEl.style.display = 'none';
@@ -98,8 +98,66 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         }
     }
-
     buildGallery();
+
+    const mainFavBtn = document.getElementById('mainFavBtn');
+    if (mainFavBtn) {
+        const img = mainFavBtn.querySelector('img');
+
+        let favorites = JSON.parse(localStorage.getItem('favorites')) || [];
+        if (favorites.some(item => String(item.id) === String(productData.id))) {
+            mainFavBtn.classList.add('active');
+            if (img) img.src = 'img/for_catalog/fav_filled.svg';
+        }
+
+        mainFavBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            let currentFavs = JSON.parse(localStorage.getItem('favorites')) || [];
+            const index = currentFavs.findIndex(item => String(item.id) === String(productData.id));
+            
+            if (index > -1) {
+                // Удаляем
+                currentFavs.splice(index, 1);
+                mainFavBtn.classList.remove('active');
+                if (img) img.src = 'img/for_catalog/fav_for_all.svg';
+            } else {
+                currentFavs.push({
+                    id: productData.id,
+                    brand: productData.brand,
+                    name: productData.name,
+                    price: Number(productData.price) || 0,
+                    oldPrice: productData.oldPrice ? Number(productData.oldPrice) : null,
+                    image: productData.image || 'img/section1/img1.svg',
+                    qty: 1
+                });
+                mainFavBtn.classList.add('active');
+                if (img) img.src = 'img/for_catalog/fav_filled.svg';
+            }
+
+            localStorage.setItem('favorites', JSON.stringify(currentFavs));
+            
+            const counter = document.getElementById('favCounter');
+            if (counter) {
+                counter.textContent = currentFavs.length;
+                counter.style.display = currentFavs.length > 0 ? 'flex' : 'none';
+            }
+        });
+    }
+
+    const readMoreBtn = document.getElementById('readMoreBtn');
+    const fullDesc = document.getElementById('fullDesc');
+
+    if (readMoreBtn && fullDesc) {
+        readMoreBtn.addEventListener('click', () => {
+            if (fullDesc.style.display === 'none' || fullDesc.style.display === '') {
+                fullDesc.style.display = 'block';
+                readMoreBtn.textContent = 'Скрыть';
+            } else {
+                fullDesc.style.display = 'none';
+                readMoreBtn.textContent = 'Читать продолжение';
+            }
+        });
+    }
 
     const nameLower = productData.name.toLowerCase();
     const isShoes = nameLower.includes('туфли') || nameLower.includes('босоножки') || nameLower.includes('мюли');
@@ -108,32 +166,21 @@ document.addEventListener('DOMContentLoaded', () => {
     const isAccessories = nameLower.includes('кольцо') || nameLower.includes('серьги') || nameLower.includes('платок') || nameLower.includes('шарф') || nameLower.includes('колье') || nameLower.includes('перчатки');
 
     const shortDesc = document.getElementById('shortDesc');
-    const fullDesc = document.getElementById('fullDesc');
+    const fullDescText = document.getElementById('fullDesc');
 
     if (isShoes) {
         shortDesc.textContent = 'Элегантная модель на высоком каблуке, созданная для особых случаев. Изящный силуэт и премиальные материалы подчеркивают статус и безупречный вкус своей обладательницы.';
-        fullDesc.textContent = 'Внутренняя отделка выполнена из натуральной кожи, что обеспечивает комфорт при длительной носке. Устойчивый каблук и продуманная колодка делают эту модель идеальной парой как для торжественных мероприятий, так и для деловых встреч.';
+        fullDescText.textContent = 'Внутренняя отделка выполнена из натуральной кожи, что обеспечивает комфорт при длительной носке. Устойчивый каблук и продуманная колодка делают эту модель идеальной парой как для торжественных мероприятий, так и для деловых встреч.';
     } else if (isClothes) {
         shortDesc.textContent = 'Роскошное платье, воплощающее современные тенденции высокой моды. Идеально подчеркивает фигуру и приковывает восхищенные взгляды.';
-        fullDesc.textContent = 'Модель выполнена из высококачественных материалов с добавлением деликатных деталей. Продуманный крой обеспечивает свободу движений и визуально вытягивает силуэт. Рекомендуется ручная стирка или деликатная химчистка.';
+        fullDescText.textContent = 'Модель выполнена из высококачественных материалов с добавлением деликатных деталей. Продуманный крой обеспечивает свободу движений и визуально вытягивает силуэт. Рекомендуется ручная стирка или деликатная химчистка.';
     } else if (isBags) {
         shortDesc.textContent = 'Стильный аксессуар, который станет ярким акцентом любого образа. Вместительный и практичный, он сочетает в себе эстетику и функциональность.';
-        fullDesc.textContent = 'Изделие изготовлено из прочных материалов, устойчивых к износу. Внутреннее пространство грамотно организовано для хранения мелочей. Фурнитура премиального качества гарантирует долгий срок службы.';
+        fullDescText.textContent = 'Изделие изготовлено из прочных материалов, устойчивых к износу. Внутреннее пространство грамотно организовано для хранения мелочей. Фурнитура премиального качества гарантирует долгий срок службы.';
     } else {
         shortDesc.textContent = 'Эксклюзивный аксессуар от ведущего мирового бренда. Высокое качество исполнения и внимание к деталям делают этот предмет незаменимым в вашем гардеробе.';
-        fullDesc.textContent = 'Для создания этого изделия использовались только лучшие материалы, прошедшие строгий контроль качества. Продукт сочетает в себе практичность и утонченный дизайн, подчеркивая индивидуальность своего владельца.';
+        fullDescText.textContent = 'Для создания этого изделия использовались только лучшие материалы, прошедшие строгий контроль качества. Продукт сочетает в себе практичность и утонченный дизайн, подчеркивая индивидуальность своего владельца.';
     }
-
-    const readMoreBtn = document.getElementById('readMoreBtn');
-    readMoreBtn.addEventListener('click', () => {
-        if (fullDesc.style.display === 'none' || fullDesc.style.display === '') {
-            fullDesc.style.display = 'block';
-            readMoreBtn.textContent = 'Скрыть';
-        } else {
-            fullDesc.style.display = 'none';
-            readMoreBtn.textContent = 'Читать продолжение';
-        }
-    });
 
     const sizesContainer = document.getElementById('sizeGrid');
     const modalContent = document.getElementById('modalTableContent');
@@ -172,24 +219,30 @@ document.addEventListener('DOMContentLoaded', () => {
     const sizeModal = document.getElementById('sizeModal');
     const closeModal = document.getElementById('closeModal');
 
-    sizeTableBtn.addEventListener('click', () => sizeModal.classList.add('active'));
-    closeModal.addEventListener('click', () => sizeModal.classList.remove('active'));
-    sizeModal.addEventListener('click', (e) => {
-        if (e.target === sizeModal) sizeModal.classList.remove('active');
-    });
+    if (sizeTableBtn && sizeModal && closeModal) {
+        sizeTableBtn.addEventListener('click', () => sizeModal.classList.add('active'));
+        closeModal.addEventListener('click', () => sizeModal.classList.remove('active'));
+        sizeModal.addEventListener('click', (e) => {
+            if (e.target === sizeModal) sizeModal.classList.remove('active');
+        });
+    }
 
     const addToCartBtn = document.querySelector('.add-to-cart-btn-page');
     const cartNotification = document.getElementById('cartNotification');
 
-    if (addToCartBtn) {
+    if (addToCartBtn && cartNotification) {
         addToCartBtn.addEventListener('click', () => {
             let cart = JSON.parse(localStorage.getItem('cart')) || [];
-            const existingItem = cart.find(item => item.id === productData.id);
+            const existingItem = cart.find(item => String(item.id) === String(productData.id));
 
             if (existingItem) {
                 existingItem.qty = (existingItem.qty || 1) + 1;
             } else {
-                cart.push({ ...productData, qty: 1 });
+                cart.push({ 
+                    ...productData, 
+                    price: Number(productData.price) || 0, 
+                    qty: 1 
+                });
             }
 
             localStorage.setItem('cart', JSON.stringify(cart));
@@ -207,7 +260,6 @@ document.addEventListener('DOMContentLoaded', () => {
         btn.addEventListener('click', () => {
             tabBtns.forEach(b => b.classList.remove('active'));
             tabContents.forEach(c => c.classList.remove('active'));
-
             btn.classList.add('active');
             const targetId = btn.getAttribute('data-tab');
             document.getElementById(targetId).classList.add('active');
@@ -323,6 +375,8 @@ document.addEventListener('DOMContentLoaded', () => {
             color: 'Теплый карамельный', params: 'Материал: кожа; Фурнитура: латунь; Особенность: мягкая структура.'
         }
     };
+
+
     const brandKey = productData.brand.toUpperCase();
     const brandInfo = brandsDB[brandKey] || {
         desc: 'Информация о бренде уточняется.',
