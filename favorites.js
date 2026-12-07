@@ -7,8 +7,20 @@ document.addEventListener('DOMContentLoaded', function() {
     const confirmText = document.getElementById('confirmText');
     const confirmYes = document.getElementById('confirmYes');
     const confirmNo = document.getElementById('confirmNo');
+    const favCounter = document.getElementById('favCounter');
 
     let actionToConfirm = null;
+
+    function updateCounter() {
+        if (favCounter) {
+            favCounter.textContent = favorites.length;
+            if (favorites.length === 0) {
+                favCounter.style.display = 'none';
+            } else {
+                favCounter.style.display = 'flex';
+            }
+        }
+    }
 
     function renderFavorites() {
         if (!favoritesList) return;
@@ -27,6 +39,7 @@ document.addEventListener('DOMContentLoaded', function() {
             const itemHTML = `
                 <div class="fav-item" data-id="${item.id}">
                     <div class="fav-image-box" onclick="goToProduct('${item.id}')">
+                        <!-- В избранном при клике на сердечко открывается модалка -->
                         <button class="fav-heart" onclick="event.stopPropagation(); confirmRemove('${item.id}')">
                             <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
                         </button>
@@ -83,7 +96,7 @@ document.addEventListener('DOMContentLoaded', function() {
             favorites = favorites.filter(item => item.id !== id);
             localStorage.setItem('favorites', JSON.stringify(favorites));
             renderFavorites();
-            
+            updateCounter();
             updateHeartButtons();
         };
     };
@@ -97,6 +110,7 @@ document.addEventListener('DOMContentLoaded', function() {
             favorites = [];
             localStorage.setItem('favorites', JSON.stringify(favorites));
             renderFavorites();
+            updateCounter();
             updateHeartButtons();
         };
     };
@@ -137,14 +151,6 @@ document.addEventListener('DOMContentLoaded', function() {
 
     const favBtns = document.querySelectorAll('.favorite-btn');
     favBtns.forEach(btn => {
-        const itemId = btn.getAttribute('data-id');
-        const img = btn.querySelector('img');
-        
-        if (favorites.some(item => item.id === itemId)) {
-            btn.classList.add('active');
-            if (img) img.src = 'img/for_catalog/fav_filled.svg'; 
-        }
-
         btn.addEventListener('click', function(e) {
             e.preventDefault();
             e.stopPropagation();
@@ -163,15 +169,21 @@ document.addEventListener('DOMContentLoaded', function() {
             const img = this.querySelector('img');
 
             if (index > -1) {
-                confirmRemove(itemData.id);
+                favorites.splice(index, 1);
+                this.classList.remove('active');
+                if (img) img.src = 'img/for_catalog/fav_for_all.svg';
             } else {
                 favorites.push(itemData);
                 this.classList.add('active');
                 if (img) img.src = 'img/for_catalog/fav_filled.svg';
-                localStorage.setItem('favorites', JSON.stringify(favorites));
             }
+
+            localStorage.setItem('favorites', JSON.stringify(favorites));
+            updateCounter(); 
         });
     });
 
     renderFavorites();
+    updateHeartButtons();
+    updateCounter();
 });

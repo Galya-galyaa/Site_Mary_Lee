@@ -928,4 +928,24 @@ body .about-page {
     width: 100%;
 }
 
+.headerIcons .icon-link {
+    position: relative;
+}
 
+.cart-counter {
+    position: absolute;
+    top: -8px;
+    right: -10px;
+    background-color: #FF01AA;
+    color: #FFF;
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
