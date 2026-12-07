@@ -23,7 +23,7 @@ document.addEventListener('DOMContentLoaded', function() {
         favoritesList.innerHTML = '';
         
         if (favorites.length === 0) {
-            favoritesList.innerHTML = '<p style="font-family: Inter; font-size: 20px;">В избранном пока пусто...</p>';
+            favoritesList.innerHTML = '<p style="font-family: Inter; font-size: 20px; font-weight: 300; color: #3b3b3b">В избранном пока пусто...</p>';
             if (clearAllWrapper) clearAllWrapper.style.display = 'none';
             return;
         }
