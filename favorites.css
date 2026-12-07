@@ -1,51 +1,55 @@
-.favorites-container {
-    max-width: 96%;
-    margin: 40px auto 200px auto;
+body .main-content {
+    width: 96%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 40px clamp(15px, 3vw, 30px) 150px clamp(15px, 3vw, 30px);
+    box-sizing: border-box;
+    min-height: 50vh;
 }
 
 .back-btn {
     background: none;
     border: none;
     cursor: pointer;
-    padding: 0;
     margin-bottom: 20px;
-    transition: opacity 0.3s;
-}
-
-.back-btn:hover {
-    opacity: 0.7;
+    padding: 0;
 }
 
 .back-btn img {
-    width: 40px;
+    width: 30px;
     height: auto;
+    display: block;
 }
 
 .favorites-title {
     font-family: 'Inter', sans-serif;
     font-weight: 300;
-    font-size: 26px;
+    font-size: clamp(24px, 4vw, 32px);
     color: #FF01AA;
-    margin: 0 0 40px 0;
+    margin: 0 0 30px 0;
 }
 
 .fav-item {
     background-color: #FFFFFF;
-    width: 91%;
-    height: 245px;
+    width: 100%;
     display: flex;
-    align-items: center;
-    padding: 20px 40px;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 20px;
     box-sizing: border-box;
     margin-bottom: 20px;
     border-radius: 10px;
+    gap: 20px;
+    position: relative;
 }
 
 .fav-image-box {
     position: relative;
-    width: 232px;
-    height: 232px;
+    width: clamp(100px, 15vw, 160px); 
+    height: clamp(100px, 15vw, 160px);
     flex-shrink: 0;
+    cursor: pointer;
 }
 
 .fav-image-box img {
@@ -56,80 +60,167 @@
 
 .fav-heart {
     position: absolute;
-    top: 0;
-    right: 0;
+    top: -15px;
+    right: -15px;
     background: none;
     border: none;
     cursor: pointer;
     padding: 0;
+    z-index: 10;
 }
 
-.fav-svg-img {
-    width: 41px;
-    height: 41px;
+.fav-heart svg {
+    width: 28px;
+    height: 28px;
+    fill: #CB912F;
+}
+
+.fav-heart:hover {
+    transform: scale(1.1);
 }
 
 .fav-info {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    width: 100%;
-    margin-left: 45px;
+    flex: 1 1 300px;
+    gap: 15px;
+    padding-right: 130px;
 }
 
 .fav-name {
     font-family: 'Inter', sans-serif;
     font-weight: 300;
-    font-size: 20px;
+    font-size: 18px;
     color: #000;
-    width: 300px;
+    flex: 1 1 150px;
 }
 
 .fav-price {
     font-family: 'Inter', sans-serif;
     font-weight: 400;
-    font-size: 20px;
+    font-size: 18px;
     color: #000;
-    margin-right: 130px;
 }
 
 .fav-counter {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    width: 120px;
-    height: 45px;
+    width: 100px;
+    height: 40px;
     background-color: #F3E8EB;
     border-radius: 5px;
-    padding: 0 15px;
+    padding: 0 10px;
     box-sizing: border-box;
-    font-family: 'Inter', sans-serif;
-    font-size: 20px;
 }
 
 .fav-counter button {
     background: none;
     border: none;
-    font-size: 24px;
+    font-size: 20px;
     cursor: pointer;
     color: #000;
 }
 
 .fav-total {
     font-family: 'Inter', sans-serif;
-    font-size: 20px;
-    margin-left: 40px;
-    width: 100px;
-    text-align: right;
+    font-size: 18px;
+    margin-left: auto; 
 }
 
 .fav-add-cart {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
     background-color: #FF01AA;
     color: #FFF;
     border: none;
     border-radius: 30px;
-    padding: 12px 30px;
+    padding: 10px 25px;
     font-family: 'Inter', sans-serif;
     font-size: 14px;
     cursor: pointer;
-    margin-left: auto;
+    transition: all 0.3s;
+}
+
+.fav-add-cart:hover {
+    background-color: #d1008b;
+}
+
+.clear-all-wrapper {
+    display: flex;
+    justify-content: center;
+    margin-top: 40px;
+}
+
+.clear-all-btn {
+    background: transparent;
+    border: 1px solid #372929;
+    border-radius: 30px;
+    padding: 12px 30px;
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    color: #372929;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.clear-all-btn:hover {
+    background-color: #372929;
+    color: #FFF;
+}
+
+.modal-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.5);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-overlay.active {
+    display: flex;
+}
+
+.confirm-modal {
+    background: #F7E8EB;
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    max-width: 400px;
+    width: 90%;
+}
+
+.confirm-modal p {
+    font-family: 'Inter', sans-serif;
+    font-size: 18px;
+    margin-bottom: 20px;
+}
+
+.confirm-buttons {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+}
+
+.confirm-btn {
+    padding: 10px 30px;
+    border-radius: 20px;
+    border: none;
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.confirm-btn.yes {
+    background-color: #FF01AA;
+    color: #FFF;
+}
+
+.confirm-btn.no {
+    background-color: #ccc;
+    color: #000;
 }

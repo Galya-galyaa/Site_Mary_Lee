@@ -44,14 +44,18 @@
         </div>
     </header>
 
-    <main class="favorites-container">
+    <main class="main-content">
         <button class="back-btn" onclick="history.back()">
-            <img src="img/for_catalog/arrow_left_for_all.svg" alt="Назад">
+            <img src="img/arrow.svg" alt="Назад">
         </button>
 
         <h1 class="favorites-title">Избранное</h1>
 
         <div class="favorites-list" id="favoritesList"></div>
+
+        <div class="clear-all-wrapper" id="clearAllWrapper" style="display: none;">
+            <button class="clear-all-btn" id="clearAllBtn">Очистить всё избранное</button>
+        </div>
     </main>
 
     <footer class="footer">
@@ -78,6 +82,16 @@
         </div>
         <img src="img/for_footer/line-left.svg" alt="" class="footer__line">
     </footer>
+    <div class="modal-overlay" id="confirmModal">
+        <div class="modal-content confirm-modal">
+            <p id="confirmText">Вы хотите удалить товар из избранного?</p>
+            <div class="confirm-buttons">
+                <button class="confirm-btn yes" id="confirmYes">Да</button>
+                <button class="confirm-btn no" id="confirmNo">Нет</button>
+            </div>
+        </div>
+    </div>
+    
     <script src="favorites.js"></script>
 </body>
 </html>

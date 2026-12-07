@@ -102,3 +102,30 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 });
+
+document.addEventListener('DOMContentLoaded', () => {
+    const cards = document.querySelectorAll('.product-card');
+
+    cards.forEach(card => {
+        card.addEventListener('click', function(e) {
+            if (e.target.closest('.favorite-btn') || e.target.closest('.add-to-cart-btn')) {
+                return; 
+            }
+
+            const favBtn = card.querySelector('.favorite-btn');
+            if (favBtn) {
+                const productData = {
+                    id: favBtn.getAttribute('data-id'),
+                    brand: favBtn.getAttribute('data-brand'),
+                    name: favBtn.getAttribute('data-name'),
+                    price: parseInt(favBtn.getAttribute('data-price')),
+                    oldPrice: favBtn.getAttribute('data-old-price') ? parseInt(favBtn.getAttribute('data-old-price')) : null,
+                    image: favBtn.getAttribute('data-image')
+                };
+
+                localStorage.setItem('currentProduct', JSON.stringify(productData));
+                window.location.href = 'product.html';
+            }
+        });
+    });
+});
