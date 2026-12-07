@@ -29,6 +29,10 @@ body .main-content {
     margin: 0 0 30px 0;
 }
 
+#favoritesList {
+    container-type: inline-size;
+}
+
 .fav-item {
     background-color: #FFFFFF;
     width: 100%;
@@ -36,7 +40,7 @@ body .main-content {
     flex-wrap: wrap;
     align-items: flex-start;
     justify-content: space-between;
-    padding: 20px;
+    padding: 20px 20px 75px;
     box-sizing: border-box;
     margin-bottom: 20px;
     border-radius: 10px;
@@ -46,22 +50,31 @@ body .main-content {
 
 .fav-image-box {
     position: relative;
-    width: clamp(100px, 15vw, 160px); 
-    height: clamp(100px, 15vw, 160px);
+    width: min(180px, 42%);
     flex-shrink: 0;
     cursor: pointer;
 }
 
 .fav-image-box img {
+    display: block;
     width: 100%;
-    height: 100%;
+    aspect-ratio: 1 / 1;
     object-fit: contain;
+}
+
+.fav-brand {
+    font-family: 'Inter', sans-serif;
+    font-weight: 400;
+    font-size: 15px;
+    color: #000;
+    text-align: center;
+    margin-top: 10px;
 }
 
 .fav-heart {
     position: absolute;
-    top: -15px;
-    right: -15px;
+    top: 6px;
+    left: calc(100% + 10px);
     background: none;
     border: none;
     cursor: pointer;
@@ -83,9 +96,11 @@ body .main-content {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
+    align-content: flex-start;
     flex: 1 1 300px;
     gap: 15px;
-    padding-right: 130px;
+    padding-left: 60px;
+    padding-right: 20px;
 }
 
 .fav-name {
@@ -93,7 +108,7 @@ body .main-content {
     font-weight: 300;
     font-size: 18px;
     color: #000;
-    flex: 1 1 150px;
+    flex: 1 1 250px;
 }
 
 .fav-price {
@@ -101,6 +116,7 @@ body .main-content {
     font-weight: 400;
     font-size: 18px;
     color: #000;
+    flex-shrink: 0;
 }
 
 .fav-counter {
@@ -113,6 +129,7 @@ body .main-content {
     border-radius: 5px;
     padding: 0 10px;
     box-sizing: border-box;
+    flex-shrink: 0;
 }
 
 .fav-counter button {
@@ -126,7 +143,7 @@ body .main-content {
 .fav-total {
     font-family: 'Inter', sans-serif;
     font-size: 18px;
-    margin-left: auto; 
+    margin-left: auto;
 }
 
 .fav-add-cart {
@@ -137,15 +154,160 @@ body .main-content {
     color: #FFF;
     border: none;
     border-radius: 30px;
-    padding: 10px 25px;
+    padding: 10px clamp(18px, 3.5vw, 30px);
     font-family: 'Inter', sans-serif;
-    font-size: 14px;
+    font-size: clamp(13px, 1.2vw, 14px);
     cursor: pointer;
     transition: all 0.3s;
+    white-space: nowrap;
 }
 
 .fav-add-cart:hover {
     background-color: #d1008b;
+}
+
+@container (max-width: 640px) {
+    .fav-item {
+        padding: 15px;
+        gap: 12px;
+        align-items: stretch;
+    }
+
+    .fav-image-box {
+        width: 40%;
+    }
+
+    .fav-brand {
+        font-size: 13px;
+        margin-top: 6px;
+    }
+
+    .fav-heart {
+        top: -4px;
+        left: calc(100% + 4px);
+    }
+
+    .fav-heart svg {
+        width: 22px;
+        height: 22px;
+    }
+
+    .fav-info {
+        flex: 1 1 0;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        padding: 2px 0 0 34px;
+    }
+
+    .fav-name {
+        flex: none;
+        min-width: 0;
+        align-self: flex-start;
+        padding-left: 26px;
+        font-size: 15px;
+        line-height: 1.3;
+    }
+
+    .fav-price {
+        display: none;
+    }
+
+    .fav-counter {
+        order: 2;
+    }
+
+    .fav-total {
+        order: 3;
+        margin-left: 0;
+    }
+
+    .fav-add-cart {
+        position: static;
+        order: 4;
+        align-self: center;
+        margin-top: 4px;
+        padding: 12px clamp(20px, 8cqw, 40px);
+        font-size: clamp(13px, 3.6cqw, 15px);
+    }
+}
+
+@container (max-width: 390px) {
+    .fav-item {
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        padding: 15px;
+    }
+
+    .fav-image-box {
+        width: 60%;
+        position: static;
+    }
+
+    .fav-heart {
+        top: 18px;
+        right: 20px;
+        left: auto;
+    }
+
+    .fav-heart svg {
+        width: 24px;
+        height: 24px;
+    }
+
+    .fav-info {
+        flex: none;
+        width: 100%;
+        padding: 0;
+        gap: 12px;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .fav-brand {
+        width: 100%;
+        align-self: center;
+        margin-left: 0;
+        text-align: center;
+        font-size: 15px;
+    }
+
+    .fav-name {
+        width: 100%;
+        flex: none;
+        min-width: 0;
+        align-self: center;
+        padding-left: 0;
+        text-align: center;
+        font-size: 15px;
+        line-height: 1.3;
+    }
+
+    .fav-counter {
+        order: 2;
+        align-self: center;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .fav-total {
+        order: 3;
+        align-self: center;
+        margin-left: auto;
+        margin-right: auto;
+        text-align: center;
+    }
+
+    .fav-add-cart {
+        order: 4;
+        align-self: center;
+        margin-top: 2px;
+        margin-left: auto;
+        margin-right: auto;
+        padding: 12px clamp(18px, 9cqw, 34px);
+        font-size: clamp(13px, 3.8cqw, 15px);
+    }
 }
 
 .clear-all-wrapper {
@@ -173,8 +335,11 @@ body .main-content {
 
 .modal-overlay {
     position: fixed;
-    top: 0; left: 0; width: 100%; height: 100%;
-    background: rgba(0,0,0,0.5);
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
     display: none;
     justify-content: center;
     align-items: center;
