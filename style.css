@@ -967,14 +967,14 @@ body .about-page {
     color: #FF01AA;
 }
 
-#addedToast {
+#cartNotification {
     position: fixed;
     bottom: 30px;
     left: 50%;
     transform: translateX(-50%);
     background: #111;
     color: #fff;
-    font-family: Inter;
+    font-family: Inter, sans-serif;
     font-size: 14px;
     padding: 12px 24px;
     border-radius: 8px;
@@ -983,4 +983,30 @@ body .about-page {
     transition: opacity .3s;
     z-index: 1000;
 }
+
+#cartNotification.show {
+    opacity: 1;
+}
+
+#addedToast {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #111;
+    color: #fff;
+    font-family: Inter, sans-serif;
+    font-size: 14px;
+    padding: 12px 24px;
+    border-radius: 8px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .3s;
+    z-index: 1000;
+}
+
+#addedToast.visible {
+    opacity: 1;
+}
+
 
