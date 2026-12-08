@@ -949,3 +949,21 @@ body .about-page {
     justify-content: center;
     box-shadow: 0 2px 5px rgba(0,0,0,0.2);
 }
+
+.size-error {
+    display: none;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    color: #FF01AA;
+    margin-top: 8px;
+}
+
+.size-error.visible {
+    display: block;
+}
+
+.size-box.active {
+    border: 2px solid #FF01AA;
+    color: #FF01AA;
+}
+

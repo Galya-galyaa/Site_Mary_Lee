@@ -116,7 +116,6 @@ document.addEventListener('DOMContentLoaded', () => {
             const index = currentFavs.findIndex(item => String(item.id) === String(productData.id));
             
             if (index > -1) {
-                // Удаляем
                 currentFavs.splice(index, 1);
                 mainFavBtn.classList.remove('active');
                 if (img) img.src = 'img/for_catalog/fav_for_all.svg';
@@ -164,6 +163,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const isClothes = nameLower.includes('платье');
     const isBags = nameLower.includes('сумка') || nameLower.includes('клатч');
     const isAccessories = nameLower.includes('кольцо') || nameLower.includes('серьги') || nameLower.includes('платок') || nameLower.includes('шарф') || nameLower.includes('колье') || nameLower.includes('перчатки');
+    const needsSize = isShoes || isClothes || isAccessories;
+
 
     const shortDesc = document.getElementById('shortDesc');
     const fullDescText = document.getElementById('fullDesc');
@@ -215,6 +216,17 @@ document.addEventListener('DOMContentLoaded', () => {
         modalContent.innerHTML = `<p style="text-align:center;">Информация о размерах уточняется.</p>`;
     }
 
+    sizesContainer.addEventListener('click', (e) => {
+        const box = e.target.closest('.size-box');
+        if (!box) return;
+        if (!needsSize) return;
+
+        document.querySelectorAll('#sizeGrid .size-box').forEach(b => b.classList.remove('active'));
+        box.classList.add('active');
+        const err = document.getElementById('sizeError');
+        if (err) err.classList.remove('visible');
+    });
+
     const sizeTableBtn = document.getElementById('sizeTableBtn');
     const sizeModal = document.getElementById('sizeModal');
     const closeModal = document.getElementById('closeModal');
@@ -231,23 +243,57 @@ document.addEventListener('DOMContentLoaded', () => {
     const cartNotification = document.getElementById('cartNotification');
 
     if (addToCartBtn && cartNotification) {
+        const cartCounterEl = document.getElementById('cartCounter');
+        const getSize = () => {
+            const box = document.querySelector('#sizeGrid .size-box.active');
+            return box ? box.querySelector('span').textContent.trim() : null;
+        };
+
+        if (getCart().some(i => String(i.id) === String(productData.id))) {
+            addToCartBtn.textContent = 'В КОРЗИНЕ';
+        }
+
         addToCartBtn.addEventListener('click', () => {
-            let cart = JSON.parse(localStorage.getItem('cart')) || [];
-            const existingItem = cart.find(item => String(item.id) === String(productData.id));
+            const size = getSize();
+            if (needsSize && !size) {
+                const err = document.getElementById('sizeError');
+                if (err) {
+                    err.classList.add('visible');
+                    err.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    clearTimeout(err._t);
+                    err._t = setTimeout(() => err.classList.remove('visible'), 2500);
+                }
+                return;
+            }
+
+
+            let cart = getCart();
+            const existingItem = cart.find(item =>
+                String(item.id) === String(productData.id) && (item.size || '') === size
+            );
 
             if (existingItem) {
                 existingItem.qty = (existingItem.qty || 1) + 1;
             } else {
-                cart.push({ 
-                    ...productData, 
-                    price: Number(productData.price) || 0, 
-                    qty: 1 
+                cart.push({
+                    id: productData.id,
+                    brand: productData.brand,
+                    name: productData.name,
+                    price: Number(productData.price) || 0,
+                    oldPrice: productData.oldPrice ? Number(productData.oldPrice) : null,
+                    image: productData.image || 'img/section1/img1.svg',
+                    size: needsSize ? size : null,
+                    qty: 1
                 });
             }
 
             localStorage.setItem('cart', JSON.stringify(cart));
+            if (cartCounterEl) cartCounterEl.textContent = cart.reduce((s, i) => s + (i.qty || 1), 0);
+
+            addToCartBtn.textContent = 'В КОРЗИНЕ';
             cartNotification.classList.add('show');
-            setTimeout(() => {
+            clearTimeout(cartNotification._t);
+            cartNotification._t = setTimeout(() => {
                 cartNotification.classList.remove('show');
             }, 3000);
         });
@@ -303,7 +349,6 @@ document.addEventListener('DOMContentLoaded', () => {
             desc: 'Обувь, созданную Аминой Муадди, легко узнать по одной детали — каблукам, похожим на бокал для мартини. В них сочетаются устойчивость и изящество, винтажное очарование и современность. Добавить к этому ослепительно яркую палитру и изобилие сияющего декора — и получится ДНК бренда, история которого началась в 2018 году.',
             color: 'Металлик', params: 'Верх: лаковая кожа; Каблук: скульптурный мартини-стакан; Декор: стразы.'
         },
-
         'SAINT LAURENT': {
             desc: 'Оказавшись в 21 год креативным директором Christian Dior, Ив Сен-Лоран отказался тихо охранять наследие Диора и начал воплощать собственные, довольно радикальные для 1950-х идеи. Узнав, что руководство бренда собирается его уволить, дизайнер открыл собственный бренд, где смог развернуться на полную мощность: ввести в моду понятие «унисекс» и прет-а-порте, одеть женщин в «мужской» смокинг.',
             color: 'Черный глянец', params: 'Материал: телячья кожа; Фурнитура: серебристый металл; Логотип: YSL.'
@@ -336,7 +381,6 @@ document.addEventListener('DOMContentLoaded', () => {
             desc: '«Основа всей моды — тело», — это высказывание Аззедина Алайи, признанного King of Cling, как нельзя лучше отражает его подход к созданию одежды. Кутюрье творил платья, словно скульптор, прямо на фигурах моделей. Так получалось подчеркнуть женственные формы, придав им изящество статуэтки.',
             color: 'Глубокий черный', params: 'Материал: вискоза с эластаном; Особенность: облегающий силуэт; Уход: деликатная стирка.'
         },
-
         'BLUMARINE': {
             desc: 'Один из самых ярких итальянских брендов 2000-х, Blumarine, создан в 1977 году супругами Анной Молинари и Джанпаоло Тарабини. Первый масштабный успех им обеспечили рекламные кампании 1990-х, снятые Хельмутом Ньютоном и Эллен фон Унверт.',
             color: 'Нежно-розовый', params: 'Материал: кружево; Подкладка: шелк; Длина: макси.'
@@ -361,7 +405,6 @@ document.addEventListener('DOMContentLoaded', () => {
             desc: 'В 2015 году молодой итальянский дизайнер Джузеппе ди Морабито основал одноименный бренд женской одежды. Портновские навыки он перенял еще в детстве у своей матери в городке Молоккьо, но для своего бренда решил применить их в неожиданном ключе, показав молодой женской аудитории яркую и жизнерадостную моду 1980-х.',
             color: 'Ярко-фуксия', params: 'Материал: атлас; Крой: корсет; Длина: мини.'
         },
-
         'JIL SANDER': {
             desc: 'Немецкий дизайнер Жиль Сандер основала одноименный бренд в 1968 году. Первую коллекцию отличали чистота линий, иллюзорная простота кроя и высокая функциональность, эти слагаемые стали характерными чертами Jil Sander. До 2025 года наследие Жиль Сандер бережно хранили Люси и Люк Мейер.',
             color: 'Холодный серый', params: 'Материал: шерсть; Крой: минималистичный; Уход: химчистка.'
@@ -375,7 +418,6 @@ document.addEventListener('DOMContentLoaded', () => {
             color: 'Теплый карамельный', params: 'Материал: кожа; Фурнитура: латунь; Особенность: мягкая структура.'
         }
     };
-
 
     const brandKey = productData.brand.toUpperCase();
     const brandInfo = brandsDB[brandKey] || {

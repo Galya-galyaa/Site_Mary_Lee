@@ -102,3 +102,27 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 });
+
+function getCart() {
+    try { return JSON.parse(localStorage.getItem('cart')) || []; } catch (e) { return []; }
+}
+
+function getFavorites() {
+    try { return JSON.parse(localStorage.getItem('favorites')) || []; } catch (e) { return []; }
+}
+
+function updateCartCounter() {
+    const el = document.getElementById('cartCounter');
+    if (el) el.textContent = getCart().reduce((s, i) => s + (i.qty || 1), 0);
+}
+
+function showCartNotification() {
+    const n = document.getElementById('cartNotification');
+    if (!n) return;
+    n.classList.add('show');
+    clearTimeout(n._t);
+    n._t = setTimeout(() => n.classList.remove('show'), 2500);
+}
+
+document.addEventListener('DOMContentLoaded', updateCartCounter);
+
