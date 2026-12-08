@@ -1,9 +1,13 @@
 document.addEventListener('DOMContentLoaded', () => {
     const cart = getCart();
     const summaryList = document.getElementById('summaryList');
+    const checkoutForm = document.getElementById('checkoutForm');
+    const placeOrderBtn = document.getElementById('placeOrderBtn');
+
+    if (!summaryList || !checkoutForm || !placeOrderBtn) return;
 
     if (!cart.length) {
-        document.getElementById('checkoutForm').innerHTML =
+        checkoutForm.innerHTML =
             '<h2 class="cart-title">ОФОРМЛЕНИЕ ЗАКАЗА</h2>' +
             '<p class="cart-empty">В корзине пока пусто</p>';
         return;
@@ -56,7 +60,7 @@ document.addEventListener('DOMContentLoaded', () => {
         errorBox._t = setTimeout(() => errorBox.classList.remove('visible'), 3000);
     };
 
-    document.getElementById('placeOrderBtn').addEventListener('click', () => {
+    placeOrderBtn.addEventListener('click', () => {
         const fio = fioInput.value.trim();
         const email = emailInput.value.trim();
         const phone = phoneInput.value.trim();
@@ -110,7 +114,7 @@ document.addEventListener('DOMContentLoaded', () => {
         localStorage.setItem('cart', JSON.stringify([]));
         updateCartCounter();
 
-        document.getElementById('checkoutForm').style.display = 'none';
+        checkoutForm.style.display = 'none';
         document.getElementById('checkoutSuccess').style.display = 'block';
         document.getElementById('orderNumber').textContent = orderNumber;
         document.getElementById('orderSum').textContent = total.toLocaleString('ru-RU') + ' ₽';

@@ -967,3 +967,20 @@ body .about-page {
     color: #FF01AA;
 }
 
+#addedToast {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #111;
+    color: #fff;
+    font-family: Inter;
+    font-size: 14px;
+    padding: 12px 24px;
+    border-radius: 8px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .3s;
+    z-index: 1000;
+}
+
