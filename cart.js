@@ -16,11 +16,13 @@ function renderCart() {
     const list = document.getElementById('cartList');
     const empty = document.getElementById('cartEmpty');
     const clearWrap = document.getElementById('clearCartWrapper');
+    const checkoutWrap = document.getElementById('checkoutWrapper');
     if (!list) return;
 
     const cart = getCart();
     if (empty) empty.style.display = cart.length ? 'none' : 'block';
     if (clearWrap) clearWrap.style.display = cart.length ? 'flex' : 'none';
+    if (checkoutWrap) checkoutWrap.style.display = cart.length ? 'flex' : 'none';
 
     const favs = getFavorites();
 
