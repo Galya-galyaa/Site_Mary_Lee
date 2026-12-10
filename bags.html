@@ -45,7 +45,11 @@
                 <button class="headerSearchBtn" aria-label="Найти">
                     <img src="img/for_logo_header/search.svg" alt="Поиск">
                 </button>
-                <div class="headerSearchBox">Найдите что-нибудь красивое</div>
+                <div class="headerSearchBox">
+                    <input type="text" id="searchInput" class="search-input"
+                        placeholder="Найдите что-нибудь красивое" autocomplete="off">
+                    <div class="search-results" id="searchResults"></div>
+                </div>
             </div>
         </div>
     </header>
@@ -324,6 +328,7 @@
         <img src="img/for_footer/line-left.svg" alt="" class="footer__line">
     </footer>
     <script src="script.js"></script>
+    <script src="search.js"></script>
     <script src="cart.js"></script>
     <script src="catalog.js"></script>
     <script src="favorites.js"></script>

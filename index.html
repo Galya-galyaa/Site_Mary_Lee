@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Интернет-магазин одежды MarryLee</title>
+    <title>Интернет-магазин одежды Mary Lee</title>
     <link rel="icon" href="img/Logo.svg" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -46,9 +46,14 @@
                 <button class="headerSearchBtn" aria-label="Найти">
                     <img src="img/for_logo_header/search.svg" alt="Поиск">
                 </button>
-                <div class="headerSearchBox">Найдите что-нибудь красивое</div>
+                <div class="headerSearchBox">
+                    <input type="text" id="searchInput" class="search-input"
+                        placeholder="Найдите что-нибудь красивое" autocomplete="off">
+                    <div class="search-results" id="searchResults"></div>
+                </div>
             </div>
         </div>
+
     </header>
 
     <main class="main-content">
@@ -439,9 +444,12 @@
         <img src="img/for_footer/line-left.svg" alt="" class="footer__line">
 
     </footer>
+    
     <script src="script.js"></script>
+    <script src="search.js"></script>
     <script src="cart.js"></script>
     <script src="catalog.js"></script>
     <script src="favorites.js"></script>
+    
 </body>
 </html>

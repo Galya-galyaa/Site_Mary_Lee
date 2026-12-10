@@ -433,7 +433,9 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelector('.params-table tr:nth-child(5) td:nth-child(2)').textContent = 7000000 + Math.floor(Math.random() * 900000);
 
     if (isShoes) {
-        document.querySelector('.params-table tr:nth-child(7) td:nth-child(2)').textContent = 'Размер 38. Рост: 175 см.';
+        const sizeCell = document.querySelector('.params-table tr:nth-child(7) td:nth-child(2)');
+        if (sizeCell) sizeCell.textContent = 'Размер 38. Рост: 175 см.';
+
     } else if (isClothes) {
         document.querySelector('.params-table tr:nth-child(7) td:nth-child(2)').textContent = 'Размер S. Рост: 175 см.';
     } else {

@@ -1145,6 +1145,79 @@ body .about-page {
     color: #3b3b3b;
 }
 
+.headerSearchBox {
+    position: relative;
+}
+
+.search-input {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-family: Inter;
+    font-size: 14px;
+    font-weight: 300;
+    color: #111;
+}
+
+.search-input::placeholder {
+    color: #292929;
+}
+
+.search-results {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: #fff;
+    border: 1px solid #eee;
+    border-radius: 12px;
+    margin-top: 6px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, .08);
+    z-index: 500;
+    max-height: 320px;
+    overflow-y: auto;
+}
+
+.search-results.active {
+    display: block;
+}
+
+.search-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    cursor: pointer;
+    font-family: Inter;
+    font-size: 13px;
+    font-weight: 300;
+    color: #111;
+}
+
+.search-item:hover {
+    background: #fdf2f5;
+}
+
+.search-item img {
+    width: 40px;
+    height: 50px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+.search-item .search-item-name {
+    flex: 1;
+}
+
+.search-empty {
+    padding: 12px 14px;
+    font-family: Inter;
+    font-size: 12px;
+    font-weight: 300;
+    color: #8a8a8a;
+}
 
 
 
