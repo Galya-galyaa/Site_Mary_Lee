@@ -114,6 +114,12 @@ function renderCart() {
         `;
     }).join('');
 
+    const total = cart.reduce((sum, item) => sum + (Number(item.price) || 0) * (item.qty || 1), 0);
+    const checkoutBtn = document.querySelector('.checkout-btn');
+    if (checkoutBtn) {
+        checkoutBtn.textContent = 'ОФОРМИТЬ ЗАКАЗ НА СУММУ ' + total.toLocaleString('ru-RU') + ' ₽';
+    }
+
     updateCartCounter();
 }
 
@@ -149,6 +155,28 @@ document.addEventListener('click', (e) => {
             image: source.getAttribute('data-image') || '',
             size: addBtn.getAttribute('data-size') || ''
         });
+        return;
+    }
+
+    const favAddBtn = e.target.closest('.fav-add-cart');
+    if (favAddBtn) {
+        const favItem = favAddBtn.closest('.fav-item');
+        const id = favItem ? favItem.getAttribute('data-id') : null;
+        const favs = JSON.parse(localStorage.getItem('favorites')) || [];
+        const item = favs.find(i => String(i.id) === String(id));
+
+        if (item) {
+            addToCart({
+                id: item.id,
+                brand: item.brand,
+                name: item.name,
+                price: Number(item.price) || 0,
+                oldPrice: item.oldPrice ? Number(item.oldPrice) : null,
+                image: item.image || '',
+                size: '',
+                qty: item.qty || 1
+            });
+        }
         return;
     }
 

@@ -5,8 +5,6 @@
     const box = document.getElementById('searchResults');
     if (!input || !box) return;
 
-    console.log('ПОИСК: скрипт загружен ✓');
-
     const bad = /heart|like|fav|icon|logo/i;
 
     function pickImg(card) {
@@ -53,7 +51,6 @@
                 console.warn('ПОИСК: не удалось загрузить ' + page);
             }
         }
-        console.log('ПОИСК: товаров найдено: ' + list.length);
         return list;
     }
 
