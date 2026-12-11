@@ -14,11 +14,12 @@ body {
 .headerTop {
     display: flex;
     justify-content: space-between;
-    padding-top: 0; 
-    padding-right: 0; 
-    padding-bottom: 0;
-    padding-left: 30px;
     align-items: center;
+    padding: 20px 0;
+    width: 96%;
+    max-width: 1250px;
+    margin: 0 auto;
+    box-sizing: border-box;
 }
 
 .header__logo{
@@ -34,6 +35,7 @@ body {
     padding: 0;
     display: flex;
     align-items: flex-start;
+    margin-top: -40px;
 }
 
 .header_Icon_right img {
