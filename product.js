@@ -205,16 +205,90 @@ document.addEventListener('DOMContentLoaded', () => {
         sizesContainer.innerHTML = `<div class="size-box" style="width: 100%;"><span>Единый размер</span></div>`;
         modalContent.innerHTML = `<p style="text-align:center; font-family:Inter; font-size: 16px;">Сумки и клатчи не имеют размерной сетки. Уточняйте габариты в описании товара.</p>`;
     } else if (isAccessories) {
-        sizesContainer.innerHTML = `
-            <div class="size-box"><span>16</span><small>16 мм</small></div>
-            <div class="size-box"><span>17</span><small>17 мм</small></div>
-            <div class="size-box"><span>18</span><small>18 мм</small></div>
-        `;
-        modalContent.innerHTML = `<table class="size-table"><thead><tr><th>RU</th><th>Диаметр</th><th>Обхват</th></tr></thead><tbody><tr><td>16</td><td>16 мм</td><td>50 мм</td></tr><tr><td>17</td><td>17 мм</td><td>53 мм</td></tr><tr><td>18</td><td>18 мм</td><td>56 мм</td></tr></tbody></table>`;
+        if (nameLower.includes('кольцо')) {
+            sizesContainer.innerHTML = `
+                <div class="size-box"><span>16</span><small>16 мм</small></div>
+                <div class="size-box"><span>17</span><small>17 мм</small></div>
+                <div class="size-box"><span>18</span><small>18 мм</small></div>
+            `;
+            modalContent.innerHTML = `<table class="size-table"><thead><tr><th>RU</th><th>Диаметр</th><th>Обхват</th></tr></thead><tbody><tr><td>16</td><td>16 мм</td><td>50 мм</td></tr><tr><td>17</td><td>17 мм</td><td>53 мм</td></tr><tr><td>18</td><td>18 мм</td><td>56 мм</td></tr></tbody></table>`;
+
+        } else if (nameLower.includes('серьг')) {
+            sizesContainer.innerHTML = `
+                <div class="size-box"><span>3-5 мм</span><small>тонкие</small></div>
+                <div class="size-box"><span>6-8 мм</span><small>средние</small></div>
+                <div class="size-box"><span>9-12 мм</span><small>большие</small></div>
+            `;
+            modalContent.innerHTML = `
+                <p style="text-align:center; font-family:Inter; font-size: 16px; margin-bottom: 12px;">Таблица размеров ушей для женщин</p>
+                <table class="size-table">
+                    <thead><tr><th>Размер</th><th>Великолепный выбор</th><th>Хороший выбор</th></tr></thead>
+                    <tbody>
+                        <tr><td>3-5 мм</td><td>тонкие серьги-кольца</td><td>маленькие серёжки</td></tr>
+                        <tr><td>6-8 мм</td><td>средние серьги-кольца</td><td>средние серёжки</td></tr>
+                        <tr><td>9-12 мм</td><td>большие серьги-кольца</td><td>большие серёжки</td></tr>
+                    </tbody>
+                </table>`;
+
+        } else if (nameLower.includes('колье')) {
+            sizesContainer.innerHTML = `
+                <div class="size-box"><span>40 см</span><small>чокер</small></div>
+                <div class="size-box"><span>50 см</span><small>принцесса</small></div>
+                <div class="size-box"><span>60 см</span><small>матинее</small></div>
+            `;
+            modalContent.innerHTML = `
+                <table class="size-table">
+                    <thead><tr><th>Длина</th><th>Тип колье</th><th>Как лежит</th></tr></thead>
+                    <tbody>
+                        <tr><td>35-40 см</td><td>Чокер</td><td>плотно у основания шеи</td></tr>
+                        <tr><td>45-50 см</td><td>Принцесса</td><td>на уровне ключиц</td></tr>
+                        <tr><td>55-65 см</td><td>Матинее</td><td>чуть ниже декольте</td></tr>
+                        <tr><td>70-90 см</td><td>Опера</td><td>ниже линии груди</td></tr>
+                    </tbody>
+                </table>`;
+
+        } else if (nameLower.includes('платок') || nameLower.includes('шарф')) {
+            sizesContainer.innerHTML = `
+                <div class="size-box"><span>45×45</span><small>шейный</small></div>
+                <div class="size-box"><span>50×50</span><small>шейный</small></div>
+                <div class="size-box"><span>70×70</span><small>шейный</small></div>
+            `;
+            modalContent.innerHTML = `
+                <table class="size-table">
+                    <thead><tr><th>Тип</th><th>Размер, см</th></tr></thead>
+                    <tbody>
+                        <tr><td>Шейный</td><td>45×45</td></tr>
+                        <tr><td>Шейный</td><td>50×50</td></tr>
+                        <tr><td>Шейный</td><td>70×70</td></tr>
+                    </tbody>
+                </table>`;
+
+        } else if (nameLower.includes('перчатки')) {
+            sizesContainer.innerHTML = `
+                <div class="size-box"><span>6</span><small>15,2 см</small></div>
+                <div class="size-box"><span>6,5</span><small>16,5 см</small></div>
+                <div class="size-box"><span>7</span><small>17,8 см</small></div>
+                <div class="size-box"><span>7,5</span><small>19,1 см</small></div>
+                <div class="size-box"><span>8</span><small>20,3 см</small></div>
+            `;
+            modalContent.innerHTML = `
+                <table class="size-table">
+                    <thead><tr><th>Обхват (см)</th><th>Размер</th></tr></thead>
+                    <tbody>
+                        <tr><td>15,2</td><td>6</td></tr>
+                        <tr><td>16,5</td><td>6,5</td></tr>
+                        <tr><td>17,8</td><td>7</td></tr>
+                        <tr><td>19,1</td><td>7,5</td></tr>
+                        <tr><td>20,3</td><td>8</td></tr>
+                    </tbody>
+                </table>`;
+        }
+
     } else {
         sizesContainer.innerHTML = `<div class="size-box" style="width: 100%;"><span>Уточняйте размер</span></div>`;
         modalContent.innerHTML = `<p style="text-align:center;">Информация о размерах уточняется.</p>`;
     }
+
 
     sizesContainer.addEventListener('click', (e) => {
         const box = e.target.closest('.size-box');
@@ -329,9 +403,9 @@ document.addEventListener('DOMContentLoaded', () => {
             desc: 'Коллекции бренда MVST создаются на ведущих фабриках Италии. Все начинается с подбора материалов от местных мануфактур. Кашемир, отборный шелк Mulberry, шерсть мериноса, викуньи и альпака поставляют Loro Piana, Cariaggi, Colombo и Vitale Barberis Canonico, костюмные ткани — Reda 1865, деним — Candiani, водоотталкивающий хлопок, лен — Olmetex. Для верхней одежды используют испанскую овчину, мех, высокотехнологичный нейлон, гусиный пух и утеплитель Thermore. Гладкая кожа комбинируется с замшей и каракульчой, струящийся атлас — с разными видами трикотажа.',
             color: 'Слоновая кость', params: 'Материал: 100% шерсть мериноса; Производство: Италия; Уход: только сухая чистка.'
         },
-        'LESILLA': {
+        'LE SILLA': {
             desc: 'Супруги Энио Силла и Моника Чиаббатини основали бренд обуви Le Silla в 1994 году. Роль креативного директора взял на себя Энио, а Моника начала заниматься позиционированием бренда — и это сработало: эффектная, комфортная и утонченная женская обувь на каблуках, вручную изготовленная в главном «обувном» регионе Италии — Марке, немедленно нашла поклонниц не только на родине, но и по всему миру. Знаковыми моделями Le Silla считаются туфли Vivienne, Les Nuances, Morgana и Vittoria на тонких высоких каблуках-шпильках.',
-            color: 'Мокрый асфальт', params: 'Верх: патентованная кожа; Каблук: 12 см; Стелька: кожаная с логотипом.'
+            color: 'Жемчужина', params: 'Верх: патентованная кожа; Каблук: 12 см; Стелька: кожаная с логотипом.'
         },
         'JIMMY CHOO': {
             desc: 'Творческий талант Джимми Чу получил признание задолго до основания бренда с его именем. В 1980-х малазийский дизайнер, работавший в маленькой мастерской на востоке Лондона, уже создавал туфли для британской элиты, в том числе принцессы Дианы. Сегодня Jimmy Choo — это синоним гламура и роскоши, а его обувь носят звезды первой величины.',
