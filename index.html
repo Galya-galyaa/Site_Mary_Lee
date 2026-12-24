@@ -9,6 +9,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Indie+Flower&family=Inter:wght@300;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="looks.css">
+
 </head>
 <body>
     <header class="head-with-logo">
@@ -315,103 +317,42 @@
             </div>
         </section>
 
-        <section class="ready-looks-section">
-            <a href="Looks.html" style="text-decoration: none;">
-                <h2 class="section-title">ГОТОВЫЕ ОБРАЗЫ</h2>
+        <section class="looks-section">
+            <a href="Looks.html" class="looks-title-link">
+                <h2 class="section-title looks-title">ГОТОВЫЕ ОБРАЗЫ</h2>
             </a>
-            <div class="looks-grid" id="looksGrid">
-                <div class="look-card">
-                    <div class="look-image-box">
-                        <button class="favorite-btn-large" 
-                                data-id="look-1" 
-                                data-brand="BRAND NAME" 
-                                data-name="Название готового образа" 
-                                data-price="120000" 
-                                data-image="img/section3/img1.svg">
-                            <img src="img/section3/fav3.svg" alt="В избранное">
-                        </button>
-                        <img src="img/section3/img1.svg" alt="Образ 1" class="look-main-image">
-                    </div>
-                    <div class="look-info-box">
-                        <div class="brand-name">BRAND NAME</div>
-                        <div class="product-name">Название готового образа</div>
-                        <div class="price-block">
-                            <span class="new-label">ALL</span>
-                            <span class="current-price">120 000 ₽</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="look-card">
-                    <div class="look-image-box">
-                        <button class="favorite-btn-large" 
-                                data-id="look-2" 
-                                data-brand="BRAND NAME" 
-                                data-name="Название готового образа" 
-                                data-price="95 000" 
-                                data-image="img/section3/img2.svg">
-                            <img src="img/section3/fav3.svg" alt="В избранное">
-                        </button>
-                        <img src="img/section3/img2.svg" alt="Образ 2" class="look-main-image">
-                    </div>
-                    <div class="look-info-box">
-                        <div class="brand-name">BRAND NAME</div>
-                        <div class="product-name">Название готового образа</div>
-                        <div class="price-block">
-                            <span class="new-label">ALL</span>
-                            <span class="current-price">95 000 ₽</span>
-                        </div>
-                    </div>
-                </div>
 
-                <div class="look-card">
-                    <div class="look-image-box">
-                        <button class="favorite-btn-large" 
-                                data-id="look-3" 
-                                data-brand="BRAND NAME" 
-                                data-name="Название готового образа" 
-                                data-price="150 000" 
-                                data-image="img/section3/img3.svg">
-                            <img src="img/section3/fav3.svg" alt="В избранное">
-                        </button>
-                        <img src="img/section3/img3.svg" alt="Образ 3" class="look-main-image">
-                    </div>
-                    <div class="look-info-box">
-                        <div class="brand-name">BRAND NAME</div>
-                        <div class="product-name">Название готового образа</div>
-                        <div class="price-block">
-                            <span class="new-label">ALL</span>
-                            <span class="current-price">150 000 ₽</span>
-                        </div>
-                    </div>
+            <div class="looks-carousel">
+                <div class="looks-viewport" id="looksViewport">
+                    <div class="looks-track" id="looksTrack"></div>
                 </div>
-
-                <div class="look-card">
-                    <div class="look-image-box">
-                        <button class="favorite-btn-large" 
-                                data-id="look-4" 
-                                data-brand="BRAND NAME" 
-                                data-name="Название готового образа" 
-                                data-price="3341000" 
-                                data-image="img/section3/img4.svg">
-                            <img src="img/section3/fav3.svg" alt="В избранное">
-                        </button>
-                        <img src="img/section3/img4.svg" alt="Образ 4" class="look-main-image">
-                    </div>
-                    <div class="look-info-box">
-                        <div class="brand-name">Valentino</div>
-                        <div class="product-name">Платье + туфли</div>
-                        <div class="price-block">
-                            <span class="new-label">ALL</span>
-                            <span class="current-price">3 341 000 ₽</span>
-                        </div>
-                    </div>
-                </div>
-
             </div>
+
             <div class="collection-btn-wrapper">
-                <button class="view-all-btn" id="viewAllLooksBtn">СМОТРЕТЬ ВСЕ</button>
+                <a href="Looks.html" class="view-all-btn looks-view-all">СМОТРЕТЬ ВСЕ</a>
             </div>
         </section>
+
+        <dialog class="look-modal" id="lookModal">
+            <button class="look-modal-close" id="lookModalClose" aria-label="Закрыть">✕</button>
+
+            <div class="look-modal-body">
+                <button class="look-modal-arrow look-modal-arrow-left" id="lookPrevBtn" aria-label="Предыдущий образ">❮</button>
+
+                <div class="look-modal-photo">
+                    <img id="lookModalImg" src="" alt="Готовый образ">
+                </div>
+
+                <div class="look-modal-items" id="lookModalItems"></div>
+
+                <button class="look-modal-arrow look-modal-arrow-right" id="lookNextBtn" aria-label="Следующий образ">❯</button>
+            </div>
+
+            <div class="look-modal-footer">
+                <p class="look-modal-caption" id="lookModalCaption"></p>
+                <button class="look-add-btn" id="lookAddCartBtn">Добавить образ в корзину</button>
+            </div>
+        </dialog>
 
     </main>
 
@@ -450,6 +391,7 @@
     <script src="cart.js"></script>
     <script src="catalog.js"></script>
     <script src="favorites.js"></script>
+    <script src="looks.js"></script>
     
 </body>
 </html>
