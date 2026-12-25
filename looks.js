@@ -1,38 +1,38 @@
 const LOOKS = [
     {
         id: 'look-1',
-        brand: 'BRAND NAME', name: 'Название готового образа', price: 120000,
+        brand: 'GIANVITO ROSSI', name: 'Платье + мюли', price: 120000,
         image: 'img/looks/look1.svg',
         items: [
-            { id: 'look1item1', brand: 'JIMMY CHOO',   name: 'Шёлковое платье',        price: 550000, image: 'img/looks/look1-1.svg' },
-            { id: 'look1item2', brand: 'SERGIO ROSSI', name: 'Лакированные босоножки', price: 85950,  image: 'img/looks/look1-2.svg' }
+            { id: 'look1item1', brand: 'GIANVITO ROSSI',   name: 'Платье',        price: 550000, image: 'img/looks/look1-1.svg' },
+            { id: 'look1item2', brand: 'GIANVITO ROSSI', name: 'Лакированные мюли', price: 85950,  image: 'img/looks/look1-2.svg' }
         ]
     },
     {
         id: 'look-2',
-        brand: 'BRAND NAME', name: 'Название готового образа', price: 95000,
+        brand: 'ELIE SAAB', name: 'Платье + текстильные мюли', price: 95000,
         image: 'img/looks/look2.svg',
         items: [
-            { id: 'look2item1', brand: 'VALENTINO', name: 'Костюм из твида', price: 120000, image: 'img/looks/look2-1.svg' },
-            { id: 'look2item2', brand: 'GUCCI',     name: 'Сумка на плечо',  price: 98000,  image: 'img/looks/look2-2.svg' }
+            { id: 'look2item1', brand: 'ELIE SAAB', name: 'Платье', price: 120000, image: 'img/looks/look2-1.svg' },
+            { id: 'look2item2', brand: 'ELIE SAAB',     name: 'Текстильные мюли Frankie 110',  price: 98000,  image: 'img/looks/look2-2.svg' }
         ]
     },
     {
         id: 'look-3',
-        brand: 'BRAND NAME', name: 'Название готового образа', price: 150000,
+        brand: 'CHLOÉ', name: 'Атласное платье + мюли', price: 150000,
         image: 'img/looks/look3.svg',
         items: [
-            { id: 'look3item1', brand: 'MAX MARA',       name: 'Пальто из кашемира', price: 210000, image: 'img/looks/look3-1.svg' },
-            { id: 'look3item2', brand: 'MANOLO BLAHNIK', name: 'Туфли на каблуке',   price: 95000,  image: 'img/looks/look3-2.svg' }
+            { id: 'look3item1', brand: 'CHLOÉ',       name: 'Атласное платье', price: 210000, image: 'img/looks/look3-1.svg' },
+            { id: 'look3item2', brand: 'CHLOÉ', name: 'Замшевые мюли Zaira 70',   price: 95000,  image: 'img/looks/look3-2.svg' }
         ]
     },
     {
         id: 'look-4',
-        brand: 'Valentino', name: 'Платье + туфли', price: 3341000,
+        brand: 'JIL SANDER', name: 'Атласное платье + боссоножки', price: 3341000,
         image: 'img/looks/look4.svg',
         items: [
-            { id: 'look4item1', brand: 'SAINT LAURENT', name: 'Юбка миди',      price: 64000,  image: 'img/looks/look4-1.svg' },
-            { id: 'look4item2', brand: 'PRADA',         name: 'Кожаная куртка', price: 175000, image: 'img/looks/look4-2.svg' }
+            { id: 'look4item1', brand: 'JIL SANDER', name: 'Атласное платье', price: 64000,  image: 'img/looks/look4-1.svg' },
+            { id: 'look4item2', brand: 'JIL SANDER', name: 'Кожаные босоножки Talk To Me 105', price: 175000, image: 'img/looks/look4-2.svg' }
         ]
     }
 ];
