@@ -361,3 +361,28 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
 });
+
+(function () {
+    let startX = null;
+    let startY = null;
+
+    document.addEventListener('touchstart', function (e) {
+        if (!e.target.closest('.look-modal-photo')) return;
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+    }, { passive: true });
+
+    document.addEventListener('touchend', function (e) {
+        if (startX === null) return;
+        const dx = e.changedTouches[0].clientX - startX;
+        const dy = e.changedTouches[0].clientY - startY;
+        startX = null;
+        startY = null;
+        if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy)) return;
+        const btn = document.querySelector(
+            dx < 0 ? '.look-modal-arrow-right' : '.look-modal-arrow-left'
+        );
+        if (btn) btn.click();
+    });
+})();
+
