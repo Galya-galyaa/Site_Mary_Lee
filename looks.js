@@ -168,11 +168,11 @@ function showLookToast() {
 
 function renderLookModal() {
     const look = LOOKS[currentLookIndex];
-
     document.getElementById('lookModalImg').src = look.image;
+    document.getElementById('lookModalImg').alt = look.name;
     document.getElementById('lookModalCaption').innerHTML = look.items
-        .map(it => `${it.name} <b>${it.brand}</b>`)
-        .join(', ');
+        .map(it => `${it.name} <strong>${it.brand}</strong>`)
+        .join('. ') + '.';
 
     document.getElementById('lookModalItems').innerHTML = look.items.map(it => `
         <div class="look-item">
@@ -196,6 +196,7 @@ function renderLookModal() {
         </div>
     `).join('');
 }
+
 
 function openLookModal(index) {
     currentLookIndex = index;

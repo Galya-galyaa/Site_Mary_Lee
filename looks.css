@@ -5,21 +5,21 @@
     --look-gap: clamp(12px, 1.6vw, 20px);
 }
 
-section.looks-section {
-    max-width: 1250px;
-    margin: clamp(16px, 3vw, 32px) auto 0;
-    padding: 0 clamp(12px, 4vw, 20px);
+h2.looks-page-heading {
+    text-align: center;
+    margin-top: clamp(24px, 4vw, 48px);
+    margin-bottom: -15px;
 }
 
-section.looks-section h2.looks-title,
-h1.page-title {
-    color: var(--look-accent);
-    font-weight: 500;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    font-size: clamp(16px, 1.6vw, 20px);
-    margin-bottom: clamp(14px, 2.5vw, 24px);
+
+
+section.looks-section {
+    max-width: 1250px;
+    margin: clamp(8px, 3vw, 32px) auto 0;
+    padding: 0 clamp(12px, 4vw, 20px);
+
 }
+
 .looks-title-link {
     text-decoration: none;
 }
@@ -126,7 +126,6 @@ section.looks-section .look-card button.favorite-btn-large img,
     justify-content: center;
     gap: 6px;
     background-color: rgba(55, 41, 41, 0.1);
-
 }
 .look-info-box .brand-name {
     font-size: 15px;
@@ -176,7 +175,7 @@ section.looks-section .view-all-btn,
     border-radius: 999px;
     padding: clamp(12px, 2vw, 16px) clamp(40px, 8vw, 90px);
     font-size: clamp(14px, 1.8vw, 17px);
-    letter-spacing: 2px;
+    letter-spacing: 1px;
     cursor: pointer;
     transition: background .2s, color .2s, border-color .2s;
 }
@@ -192,10 +191,11 @@ section.looks-section .view-all-btn:hover,
     border: none;
     border-radius: 14px;
     padding: 0;
-    width: min(92vw, 1000px);
+    width: min(94vw, 1060px);
     max-height: 92vh;
     box-shadow: 0 20px 60px rgba(0, 0, 0, .25);
     position: relative;
+    container-type: inline-size;
 }
 .look-modal::backdrop {
     background: rgba(0, 0, 0, .55);
@@ -211,36 +211,84 @@ section.looks-section .view-all-btn:hover,
     background: #fff;
     font-size: 16px;
     cursor: pointer;
-    z-index: 3;
+    z-index: 5;
 }
+
 .look-modal-body {
     position: relative;
-    display: flex;
-    flex-wrap: wrap;
-    gap: clamp(16px, 3vw, 40px);
-    padding: clamp(48px, 6vw, 48px) clamp(40px, 6vw, 56px) clamp(16px, 3vw, 24px);
-    align-items: center;
-    overflow-y: auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    grid-template-areas:
+        "photo   right"
+        "caption right"
+        "addbtn  right";
+    gap: 14px clamp(20px, 4vw, 48px);
+    padding: clamp(44px, 6vw, 48px) clamp(16px, 4vw, 48px) clamp(18px, 3vw, 28px);
     max-height: 92vh;
+    overflow-y: auto;
 }
 .look-modal-photo {
-    flex: 1 1 280px;
-    min-width: 0;
+    grid-area: photo;
+    justify-self: center;
+    width: min(100%, 360px);
 }
 .look-modal-photo img {
     width: 100%;
-    max-height: 72vh;
+    max-height: 60vh;
     object-fit: contain;
     display: block;
 }
-.look-modal-items {
-    flex: 1 1 320px;
-    min-width: 0;
+.look-modal-caption {
+    grid-area: caption;
+    justify-self: center;
+    margin: 0;
+    max-width: 460px;
+    text-align: center;
+    font-size: clamp(12px, 1.6vw, 14px);
+    font-weight: 300;
+    line-height: 1.55;
+}
+.look-modal-caption strong {
+    font-weight: 600;
+}
+.look-add-btn {
+    grid-area: addbtn;
+    justify-self: center;
+    background: var(--look-accent);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: clamp(11px, 1.8vw, 15px) clamp(24px, 5vw, 44px);
+    font-size: clamp(13px, 1.9vw, 16px);
+    cursor: pointer;
+    max-width: 100%;
+}
+
+.look-modal-right {
+    grid-area: right;
     display: flex;
     flex-direction: column;
-    gap: clamp(20px, 4vw, 44px);
-    justify-content: center;
+    gap: 14px;
+    min-width: 0;
+    max-height: 76vh;
+    overflow-y: auto;
+    padding-right: 6px;
 }
+.look-modal-items-title {
+    display: none;
+    margin: 0;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+.look-modal-items {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(14px, 2.5vw, 24px);
+}
+
 .look-item {
     display: flex;
     gap: clamp(10px, 2vw, 20px);
@@ -309,6 +357,7 @@ section.looks-section .view-all-btn:hover,
     font-size: clamp(13px, 1.8vw, 16px);
     white-space: nowrap;
 }
+
 .look-modal-arrow {
     position: absolute;
     top: 50%;
@@ -323,24 +372,45 @@ section.looks-section .view-all-btn:hover,
 }
 .look-modal-arrow-left { left: 6px; }
 .look-modal-arrow-right { right: 6px; }
-.look-modal-footer {
-    padding: 0 clamp(16px, 4vw, 40px) clamp(18px, 3.5vw, 32px);
-    text-align: center;
-}
-.look-modal-caption {
-    font-size: clamp(12px, 1.7vw, 15px);
-    font-weight: 300;
-    margin-bottom: clamp(10px, 2vw, 18px);
-}
-.look-add-btn {
-    background: var(--look-accent);
-    color: #fff;
-    border: none;
-    border-radius: 8px;
-    padding: clamp(11px, 1.8vw, 15px) clamp(24px, 5vw, 44px);
-    font-size: clamp(13px, 1.9vw, 16px);
-    cursor: pointer;
-    max-width: 100%;
+
+@container (max-width: 700px) {
+    .look-modal-body {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "photo"
+            "caption"
+            "right"
+            "addbtn";
+    }
+    .look-modal-items-title {
+        display: block;
+    }
+    .look-modal-items {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+    }
+    .look-item {
+        position: relative;
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+        gap: 6px;
+    }
+    .look-item-photo { width: 100%; }
+    .look-item-photo img { max-height: 150px; }
+    .look-item-heart {
+        position: absolute;
+        top: 0;
+        right: 0;
+    }
+    .look-item-row {
+        flex-direction: column-reverse;
+        align-items: center;
+        gap: 6px;
+    }
+    .look-item-cart-btn { width: 100%; }
+    .look-modal-arrow { display: none; }
 }
 
 .look-toast {
@@ -369,20 +439,3 @@ section.looks-section .view-all-btn:hover,
     margin-right: 6px;
 }
 
-.look-image-box button.favorite-btn-large {
-    position: absolute;
-    top: 10px;
-    right: 10px;
-    width: 28px;
-    height: 28px;
-    padding: 0;
-    background: transparent;
-    border: none;
-    cursor: pointer;
-    z-index: 3;
-}
-.look-image-box button.favorite-btn-large img {
-    width: 100%;
-    height: 100%;
-    display: block;
-}

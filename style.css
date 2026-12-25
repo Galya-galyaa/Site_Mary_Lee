@@ -800,7 +800,10 @@ body .about-page {
 .section-title {
     font-weight: 500;
     font-size: clamp(15px, 12px + 0.9vw, 20px);
+    /* font-size: clamp(14px, 1.8vw, 17px); */
     margin-bottom: clamp(20px, 4vw, 40px);
+
+
 }
 
 .footer__line {
@@ -1096,7 +1099,7 @@ body .about-page {
     font-size: clamp(15px, 12px + 0.9vw, 20px);
     font-weight: 400;
     letter-spacing: 1px;
-    margin-bottom: 40px;
+    margin-bottom: clamp(20px, 4vw, 40px);
 }
 
 .help-grid {
